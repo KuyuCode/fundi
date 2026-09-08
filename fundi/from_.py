@@ -13,7 +13,7 @@ def from_(
     context: bool | None = None,
     use_return_annotation: bool = True,
 ) -> TypeResolver | CallableInfo[typing.Any]:
-    """
+    r"""
     Use callable or type as dependency for parameter of function
 
     if dependency parameter is callable the ``fundi.scan.scan`` is used

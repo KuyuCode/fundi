@@ -8,6 +8,8 @@ from fundi.types import CacheKey, CallableInfo, ParameterResult, Parameter
 
 logger = get_logger("resolve")
 
+_EMPTY = object()
+
 
 def resolve_by_dependency(
     param: Parameter,
@@ -20,8 +22,8 @@ def resolve_by_dependency(
 
     logger.debug("Resolving %r using dependency %s", param.name, callable_str(dependency.call))
 
-    value = override.get(dependency.call)
-    if value is not None:
+    value = override.get(dependency.call, _EMPTY)
+    if value is not _EMPTY:
         logger.debug("Found value %r for %r: Override", value, param.name)
         if isinstance(value, CallableInfo):
             return ParameterResult(
