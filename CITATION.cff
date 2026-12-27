@@ -18,6 +18,6 @@ keywords:
   - dependency injection
   - fundi
 license: LGPL-3.0
-commit: 89779ffeceef2156abbaea4f59c8af1cfee40d46
-version: 1.6.2
-date-released: '2026-08-24'
+commit: 0c20fd56a08994f6ffb4b0e21d74cf75ba143984
+version: 1.6.3
+date-released: '2026-12-27'
