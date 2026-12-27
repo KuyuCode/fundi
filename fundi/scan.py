@@ -97,7 +97,7 @@ def scan(
     use_return_annotation: bool = True,
     side_effects: tuple[typing.Callable[..., typing.Any], ...] = (),
 ) -> CallableInfo[R]:
-    """
+    r"""
     Get callable information
 
     :param call: callable to get information from

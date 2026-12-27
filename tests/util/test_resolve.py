@@ -140,3 +140,15 @@ def test_resolve_not_found():
     except exceptions.ScopeValueNotFoundError as exc:
         assert exc.parameter == "arg"
         assert exc.info.call is func
+
+
+def test_override_to_None():
+    def dependency() -> int | None: ...
+
+    def application(val: int | None = from_(dependency)): ...
+
+    for result in resolve(Scope(), scan(application), {}, override={dependency: None}):
+        if result.parameter.name == "val":
+            assert result.resolved == True
+            assert result.value is None
+            assert result.dependency is not None
